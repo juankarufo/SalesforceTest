@@ -3,12 +3,12 @@ import createRequestAndNumbers from '@salesforce/apex/RequestNumberController.cr
 
 export default class MultiFieldForm extends LightningElement {
     fields = [
-        { id: 1, label: 'Field 1', value: '0', readOnly: false ,recordId: null, hash: null, hasRecordId: false}
+        { order: 1, label: 'Field 1', value: 0, readOnly: false ,parentId: null, recordId: null, hash: null, hasRecordId: false}
     ];
 
     handleInputChange(event) {
         const index = parseInt(event.target.dataset.index, 10);
-        this.fields[index].value = event.target.value;
+        this.fields[index].value = parseFloat(event.target.value);;
     }
 
     handleKeyDown(event) {
@@ -21,9 +21,9 @@ export default class MultiFieldForm extends LightningElement {
             if (this.fields.length < 10 && index === this.fields.length - 1) {
                 const nextId = this.fields.length + 1;
                 this.fields.push({
-                    id: nextId,
+                    order: nextId,
                     label: `Field ${nextId}`,
-                    value: '0',
+                    value: 0,
                     readOnly: false
                 });
             }
@@ -32,14 +32,19 @@ export default class MultiFieldForm extends LightningElement {
         }
     }
 
-    handleSubmit() {
+    async handleSubmit() {
+        console.log('Pulso el puto boton');
         const arraySent = this.fields
-                        .map(field => field.value)
-                        .filter(value => !isNaN(value));
-
-        createRequestAndNumbers({ numbers: arraySent })
+            .map(field => ({
+                order: field.order,
+                value: field.value,
+                recordId: field.recordId,
+                hasRecordId: !!field.hasRecordId
+            }));
+        console.log('Array to send:', JSON.stringify(arraySent));
+        
+        const result = await createRequestAndNumbers({ numbers: arraySent })
             .then(result => {
-                console.log('RequestNumber__c created list');
                  for (let i = 0; i < result.length; i++) {
                     console.log('entra en for');
                     this.fields[i].readOnly = true;
@@ -47,9 +52,10 @@ export default class MultiFieldForm extends LightningElement {
                     this.fields[i].value = result[i].value__c;
                     this.fields[i].recordId = result[i].Id;
                     this.fields[i].hash = result[i].Hash__c;
+                    this.fields[i].parentId = result[i].RequestNumber__c;
                 }
                 this.fields = [...this.fields];
-                console.log('All Ok');
+                console.log('All Ok!');
             })
             .catch(error => {
                 console.error('Error:', error);

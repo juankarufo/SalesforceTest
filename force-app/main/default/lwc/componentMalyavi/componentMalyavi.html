@@ -8,7 +8,6 @@
                             label='recordId'
                             type="text"
                             value={field.recordId}
-                            data-index={index}
                             disabled>
                         </lightning-input>
                     </div>
@@ -17,7 +16,6 @@
                             label='hash'
                             type="text"
                             value={field.hash}
-                            data-index={index}
                             disabled>
                         </lightning-input>
                     </div>
@@ -26,7 +24,6 @@
                             label={field.label}
                             type="number"
                             value={field.value}
-                            data-index={index}
                             onchange={handleInputChange}
                             onkeydown={handleKeyDown}
                             disabled={field.readOnly}>
