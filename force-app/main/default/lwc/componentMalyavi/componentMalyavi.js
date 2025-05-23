@@ -4,7 +4,9 @@ import logFieldsMapList from '@salesforce/apex/RequestNumberController.logFields
 
 export default class MultiFieldForm extends LightningElement {
     fields = [
-        { id: 1, label: 'Field 1', value: '0', readOnly: false ,recordId: null, hash: null, hasRecordId: false}
+        { id: 1, label: 'Field 1', value: '0', readOnly: false ,parentId: null, hash: null, hasParentId: false
+            , hasFibonacci: false, fibonacciUpper: 0, fibonacciUnder: 0
+        }
     ];
 
     handleInputChange(event) {
@@ -58,11 +60,20 @@ export default class MultiFieldForm extends LightningElement {
 
     async sendBatch() {
         const arraySent = this.fields
-                    .map(field => field.recordId);
+                    .map(field => field.parentId);
 
         console.log('Contenido de mapById:', arraySent);
         try {
-            await logFieldsMapList({ terms: arraySent });
+            var results = await logFieldsMapList({ terms: arraySent })
+            for (let i = 0; i < results.length; i++) {
+                this.fields[i].readOnly = true;
+                this.fields[i].hasParentId = true;
+                this.fields[i].parentId = results[i].RequestNumber__c;
+                this.fields[i].value = results[i].Value__c;
+                this.fields[i].hash = results[i].Hash__c;
+                //this.fields[i].hash = result[i].RequestNumber__c;
+                //this.fields[i].hash = result[i].RequestNumber__c;
+            }
         } catch (error) {
             console.error('Error sending map:', error);
         }
