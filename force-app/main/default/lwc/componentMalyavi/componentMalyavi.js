@@ -3,7 +3,7 @@ import createRequestAndNumbers from '@salesforce/apex/RequestNumberController.cr
 
 export default class MultiFieldForm extends LightningElement {
     fields = [
-        { id: 1, label: 'Field 1', value: '0', readOnly: false ,recordId: null,  hasRecordId: false}
+        { id: 1, label: 'Field 1', value: '0', readOnly: false ,recordId: null, hash: null, hasRecordId: false}
     ];
 
     handleInputChange(event) {
@@ -33,13 +33,23 @@ export default class MultiFieldForm extends LightningElement {
     }
 
     handleSubmit() {
-    const arraySent = this.fields
+        const arraySent = this.fields
                         .map(field => field.value)
                         .filter(value => !isNaN(value));
 
         createRequestAndNumbers({ numbers: arraySent })
             .then(result => {
-                console.log('RequestNumber__c created with ID:', result);
+                console.log('RequestNumber__c created list');
+                 for (let i = 0; i < result.length; i++) {
+                    console.log('entra en for');
+                    this.fields[i].readOnly = true;
+                    this.fields[i].hasRecordId = true;
+                    this.fields[i].value = result[i].value__c;
+                    this.fields[i].recordId = result[i].Id;
+                    this.fields[i].hash = result[i].Hash__c;
+                }
+                this.fields = [...this.fields];
+                console.log('All Ok');
             })
             .catch(error => {
                 console.error('Error:', error);

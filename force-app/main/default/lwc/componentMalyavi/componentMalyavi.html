@@ -1,28 +1,51 @@
 <template>
-    <lightning-card title="Test for Malyavi 4">
+    <lightning-card title="Test for Malyavi">
         <template for:each={fields} for:item="field" for:index="index">
             <div class="slds-grid slds-gutters slds-m-bottom_small" key={field.id}>
                 <template if:true={field.hasRecordId}>
-                    <div class="slds-col slds-size_1-of-2">
+                    <div class="slds-col slds-size_1-of-3">
                         <lightning-input
+                            label='recordId'
                             type="text"
                             value={field.recordId}
                             data-index={index}
                             disabled>
                         </lightning-input>
                     </div>
+                    <div class="slds-col slds-size_1-of-3">
+                        <lightning-input
+                            label='hash'
+                            type="text"
+                            value={field.hash}
+                            data-index={index}
+                            disabled>
+                        </lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3">
+                        <lightning-input
+                            label={field.label}
+                            type="number"
+                            value={field.value}
+                            data-index={index}
+                            onchange={handleInputChange}
+                            onkeydown={handleKeyDown}
+                            disabled={field.readOnly}>
+                        </lightning-input>
+                    </div>
                 </template>
-                <div class="slds-col slds-size_1-of-2">
-                    <lightning-input
-                        label={field.label}
-                        type="number"
-                        value={field.value}
-                        data-index={index}
-                        onchange={handleInputChange}
-                        onkeydown={handleKeyDown}
-                        disabled={field.readOnly}>
-                    </lightning-input>
-                </div>
+                <template if:false={field.hasRecordId}>
+                    <div class="slds-col slds-size_1-of-3">
+                        <lightning-input
+                            label={field.label}
+                            type="number"
+                            value={field.value}
+                            data-index={index}
+                            onchange={handleInputChange}
+                            onkeydown={handleKeyDown}
+                            disabled={field.readOnly}>
+                        </lightning-input>
+                    </div>
+                </template>
             </div>
         </template>
         <lightning-button 

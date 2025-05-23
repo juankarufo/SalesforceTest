@@ -1,7 +1,7 @@
 public with sharing class RequestNumberController {
 
     @AuraEnabled
-    public static Id createRequestAndNumbers(List<Decimal> numbers) {
+    public static List<Number__c> createRequestAndNumbers(List<Decimal> numbers) {
         
         if (numbers == null || numbers.isEmpty()) {
             throw new AuraHandledException('Input list "fields" is empty.');
@@ -33,6 +33,6 @@ public with sharing class RequestNumberController {
         }
 
         insert numbersToInsert;
-        return request.Id;
+        return numbersToInsert;
     }
 }
