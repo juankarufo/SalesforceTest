@@ -14,9 +14,20 @@ public with sharing class RequestNumberController {
 
         Integer maxCount = Math.min(numbers.size(), 10);
 
+        String valueString;
+        Blob input;
+        Blob hash;
+        String hashString;
+
         for (Integer i = 0; i < maxCount; i++) {
+            valueString = String.valueOf(numbers[i]);
+            input = Blob.valueOf(valueString);
+            hash = Crypto.generateDigest('SHA-1', input);
+            hashString = EncodingUtil.convertToHex(hash);
+
             Number__c num = new Number__c();
             num.Value__c = numbers[i];
+            num.Hash__c = hashString;
             num.RequestNumber__c = request.Id;
             numbersToInsert.add(num);
         }

@@ -3,7 +3,7 @@ import createRequestAndNumbers from '@salesforce/apex/RequestNumberController.cr
 
 export default class MultiFieldForm extends LightningElement {
     fields = [
-        { id: 1, label: 'Field 1', value: '', readOnly: false }
+        { id: 1, label: 'Field 1', value: '0', readOnly: false }
     ];
 
     handleInputChange(event) {
@@ -25,7 +25,7 @@ export default class MultiFieldForm extends LightningElement {
                 this.fields.push({
                     id: nextId,
                     label: `Field ${nextId}`,
-                    value: '',
+                    value: '0',
                     readOnly: false
                 });
             }
