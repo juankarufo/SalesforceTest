@@ -2,12 +2,12 @@
     <lightning-card title="Test for Malyavi">
         <template for:each={fields} for:item="field" for:index="index">
             <div class="slds-grid slds-gutters slds-m-bottom_small" key={field.id}>
-                <template if:true={field.hasRecordId}>
+                <template if:true={field.hasParentId}>
                     <div class="slds-col slds-size_1-of-3">
                         <lightning-input
                             label='recordId'
                             type="text"
-                            value={field.recordId}
+                            value={field.parentId}
                             data-index={index}
                             disabled>
                         </lightning-input>
@@ -33,7 +33,7 @@
                         </lightning-input>
                     </div>
                 </template>
-                <template if:false={field.hasRecordId}>
+                <template if:false={field.hasParentId}>
                     <div class="slds-col slds-size_1-of-3">
                         <lightning-input
                             label={field.label}

@@ -45,9 +45,9 @@ export default class MultiFieldForm extends LightningElement {
                 console.log('RequestNumber__c created list');
                  for (let i = 0; i < result.length; i++) {
                     this.fields[i].readOnly = true;
-                    this.fields[i].hasRecordId = true;
+                    this.fields[i].hasParentId = true;
                     this.fields[i].value = result[i].value__c;
-                    this.fields[i].recordId = result[i].Id;
+                    this.fields[i].parentId = result[i].Id;
                     this.fields[i].hash = result[i].Hash__c;
                 }
                 this.fields = [...this.fields];
@@ -64,7 +64,9 @@ export default class MultiFieldForm extends LightningElement {
 
         console.log('Contenido de mapById:', arraySent);
         try {
-            var results = await logFieldsMapList({ terms: arraySent })
+            var results = await logFieldsMapList({ terms: arraySent });
+            this.fields.length = 0;
+            /*
             for (let i = 0; i < results.length; i++) {
                 this.fields[i].readOnly = true;
                 this.fields[i].hasParentId = true;
@@ -74,7 +76,9 @@ export default class MultiFieldForm extends LightningElement {
                 //this.fields[i].hash = result[i].RequestNumber__c;
                 //this.fields[i].hash = result[i].RequestNumber__c;
             }
-        } catch (error) {
+            */
+        }
+        catch (error) {
             console.error('Error sending map:', error);
         }
     }
