@@ -4,7 +4,7 @@ import logFieldsMapList from '@salesforce/apex/RequestNumberController.logFields
 
 export default class MultiFieldForm extends LightningElement {
     fields = [
-        { id: 1, label: 'Field 1', value: '0', readOnly: false ,parentId: null, hash: null, hasParentId: false
+        { id: 1, label: 'Field 1', value: 0, readOnly: false ,parentId: null, hash: null, hasParentId: false
             , hasFibonacci: false, fibonacciUpper: 0, fibonacciUnder: 0
         }
     ];
@@ -26,7 +26,7 @@ export default class MultiFieldForm extends LightningElement {
                 this.fields.push({
                     id: nextId,
                     label: `Field ${nextId}`,
-                    value: '0',
+                    value: 0,
                     readOnly: false
                 });
             }
@@ -66,17 +66,25 @@ export default class MultiFieldForm extends LightningElement {
         try {
             var results = await logFieldsMapList({ terms: arraySent });
             this.fields.length = 0;
-            /*
+            
+            console.log('mE Lllegan valores:', results.length);
+
             for (let i = 0; i < results.length; i++) {
-                this.fields[i].readOnly = true;
-                this.fields[i].hasParentId = true;
-                this.fields[i].parentId = results[i].RequestNumber__c;
-                this.fields[i].value = results[i].Value__c;
-                this.fields[i].hash = results[i].Hash__c;
-                //this.fields[i].hash = result[i].RequestNumber__c;
-                //this.fields[i].hash = result[i].RequestNumber__c;
+                this.fields.push({
+                    id: i,
+                    label: `Field ${i+1}`,
+                    value: results[i].value__c,
+                    readOnly: true,
+                    hash:  results[i].Hash__c,
+                    hasParentId: true,
+                    parentId: results[i].RequestNumber__c,
+                    hasFibonacci: true,
+                    fibonacciUpper: 0,
+                    fibonacciUnder: 0
+                });
             }
-            */
+            console.log('Salgo del for');
+            this.fields = [...this.fields];
         }
         catch (error) {
             console.error('Error sending map:', error);

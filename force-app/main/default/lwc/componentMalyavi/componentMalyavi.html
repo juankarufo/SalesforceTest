@@ -1,9 +1,9 @@
 <template>
-    <lightning-card title="Test for Malyavi">
+    <lightning-card title="Test for Malyavi 2">
         <template for:each={fields} for:item="field" for:index="index">
             <div class="slds-grid slds-gutters slds-m-bottom_small" key={field.id}>
                 <template if:true={field.hasParentId}>
-                    <div class="slds-col slds-size_1-of-3">
+                    <div class="slds-col slds-size_1-of-5">
                         <lightning-input
                             label='recordId'
                             type="text"
@@ -12,7 +12,7 @@
                             disabled>
                         </lightning-input>
                     </div>
-                    <div class="slds-col slds-size_1-of-3">
+                    <div class="slds-col slds-size_1-of-5">
                         <lightning-input
                             label='hash'
                             type="text"
@@ -21,7 +21,7 @@
                             disabled>
                         </lightning-input>
                     </div>
-                    <div class="slds-col slds-size_1-of-3">
+                    <div class="slds-col slds-size_1-of-5">
                         <lightning-input
                             label={field.label}
                             type="number"
@@ -34,7 +34,7 @@
                     </div>
                 </template>
                 <template if:false={field.hasParentId}>
-                    <div class="slds-col slds-size_1-of-3">
+                    <div class="slds-col slds-size_1-of-5">
                         <lightning-input
                             label={field.label}
                             type="number"
@@ -43,6 +43,24 @@
                             onchange={handleInputChange}
                             onkeydown={handleKeyDown}
                             disabled={field.readOnly}>
+                        </lightning-input>
+                    </div>
+                </template>
+                <template if:true={field.hasFibonacci}>
+                    <div class="slds-col slds-size_1-of-5">
+                        <lightning-input
+                            label="fibonacciUpper"
+                            type="number"
+                            value={field.fibonacciUpper}
+                            disabled=true>
+                        </lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-5">
+                        <lightning-input
+                            label="fibonacciUnder"
+                            type="number"
+                            value={field.fibonacciUnder}
+                            disabled=true>
                         </lightning-input>
                     </div>
                 </template>
