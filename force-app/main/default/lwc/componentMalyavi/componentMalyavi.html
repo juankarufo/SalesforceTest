@@ -1,16 +1,29 @@
 <template>
-    <lightning-card title="Test for Malyavi">
+    <lightning-card title="Test for Malyavi 4">
         <template for:each={fields} for:item="field" for:index="index">
-            <lightning-input
-                key={field.id}
-                label={field.label}
-                type="number"
-                value={field.value}
-                data-index={index}
-                onchange={handleInputChange}
-                onkeydown={handleKeyDown}
-                disabled={field.readOnly}>
-            </lightning-input>
+            <div class="slds-grid slds-gutters slds-m-bottom_small" key={field.id}>
+                <template if:true={field.hasRecordId}>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input
+                            type="text"
+                            value={field.recordId}
+                            data-index={index}
+                            disabled>
+                        </lightning-input>
+                    </div>
+                </template>
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input
+                        label={field.label}
+                        type="number"
+                        value={field.value}
+                        data-index={index}
+                        onchange={handleInputChange}
+                        onkeydown={handleKeyDown}
+                        disabled={field.readOnly}>
+                    </lightning-input>
+                </div>
+            </div>
         </template>
         <lightning-button 
             variant="brand" 

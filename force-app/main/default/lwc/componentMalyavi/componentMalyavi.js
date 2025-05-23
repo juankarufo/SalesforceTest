@@ -3,7 +3,7 @@ import createRequestAndNumbers from '@salesforce/apex/RequestNumberController.cr
 
 export default class MultiFieldForm extends LightningElement {
     fields = [
-        { id: 1, label: 'Field 1', value: '0', readOnly: false }
+        { id: 1, label: 'Field 1', value: '0', readOnly: false ,recordId: null,  hasRecordId: false}
     ];
 
     handleInputChange(event) {
@@ -16,10 +16,8 @@ export default class MultiFieldForm extends LightningElement {
             event.preventDefault();
             const index = parseInt(event.target.dataset.index, 10);
 
-            // Set current field to read-only
             this.fields[index].readOnly = true;
 
-            // Add next field if under 10 fields and it doesn't already exist
             if (this.fields.length < 10 && index === this.fields.length - 1) {
                 const nextId = this.fields.length + 1;
                 this.fields.push({
@@ -30,7 +28,6 @@ export default class MultiFieldForm extends LightningElement {
                 });
             }
 
-            // Trigger reactivity
             this.fields = [...this.fields];
         }
     }
