@@ -1,5 +1,6 @@
 import { LightningElement } from 'lwc';
 import createRequestAndNumbers from '@salesforce/apex/RequestNumberController.createRequestAndNumbers';
+import logFieldsMapList from '@salesforce/apex/RequestNumberController.logFieldsMapList';
 
 export default class MultiFieldForm extends LightningElement {
     fields = [
@@ -41,7 +42,6 @@ export default class MultiFieldForm extends LightningElement {
             .then(result => {
                 console.log('RequestNumber__c created list');
                  for (let i = 0; i < result.length; i++) {
-                    console.log('entra en for');
                     this.fields[i].readOnly = true;
                     this.fields[i].hasRecordId = true;
                     this.fields[i].value = result[i].value__c;
@@ -54,5 +54,17 @@ export default class MultiFieldForm extends LightningElement {
             .catch(error => {
                 console.error('Error:', error);
             });
+    }
+
+    async sendBatch() {
+        const arraySent = this.fields
+                    .map(field => field.recordId);
+
+        console.log('Contenido de mapById:', arraySent);
+        try {
+            await logFieldsMapList({ terms: arraySent });
+        } catch (error) {
+            console.error('Error sending map:', error);
+        }
     }
 }

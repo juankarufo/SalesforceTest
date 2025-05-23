@@ -50,8 +50,14 @@
         </template>
         <lightning-button 
             variant="brand" 
-            label="Submit" 
+            label="ReSubmit" 
             onclick={handleSubmit} 
+            class="slds-m-top_medium"
+            style="display: block;">
+        </lightning-button>
+        <lightning-button 
+            label="Send Batch" 
+            onclick={sendBatch} 
             class="slds-m-top_medium"
             style="display: block;"></lightning-button>
     </lightning-card>

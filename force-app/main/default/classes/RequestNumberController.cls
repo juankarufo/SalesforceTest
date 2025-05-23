@@ -35,4 +35,20 @@ public with sharing class RequestNumberController {
         insert numbersToInsert;
         return numbersToInsert;
     }
+
+    @AuraEnabled
+    public static void logFieldsMapList(List<String> terms) {
+        if (terms == null || terms.isEmpty()) {
+            throw new AuraHandledException('Input list "terms" is empty.');
+        }
+        System.debug('***Recibo: ' + terms);
+        List<Number__c> result = [
+            SELECT Id, Value__c, Hash__c, RequestNumber__c
+            FROM Number__c
+            WHERE Id in :terms
+        ];
+
+        System.debug('***Cantidad de registros encontrados: ' + result.size());
+    }
 }
+
