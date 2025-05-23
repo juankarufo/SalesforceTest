@@ -1,4 +1,5 @@
 import { LightningElement } from 'lwc';
+import createRequestAndNumbers from '@salesforce/apex/RequestNumberController.createRequestAndNumbers';
 
 export default class MultiFieldForm extends LightningElement {
     fields = [
@@ -32,5 +33,19 @@ export default class MultiFieldForm extends LightningElement {
             // Trigger reactivity
             this.fields = [...this.fields];
         }
+    }
+
+    handleSubmit() {
+    const arraySent = this.fields
+                        .map(field => field.value)
+                        .filter(value => !isNaN(value));
+
+        createRequestAndNumbers({ numbers: arraySent })
+            .then(result => {
+                console.log('RequestNumber__c created with ID:', result);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
     }
 }

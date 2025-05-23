@@ -4,7 +4,7 @@
             <lightning-input
                 key={field.id}
                 label={field.label}
-                type="integer"
+                type="number"
                 value={field.value}
                 data-index={index}
                 onchange={handleInputChange}
@@ -12,5 +12,11 @@
                 disabled={field.readOnly}>
             </lightning-input>
         </template>
+        <lightning-button 
+            variant="brand" 
+            label="Submit" 
+            onclick={handleSubmit} 
+            class="slds-m-top_medium"
+            style="display: block;"></lightning-button>
     </lightning-card>
 </template>
