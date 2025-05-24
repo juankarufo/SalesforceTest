@@ -73,10 +73,12 @@
             class="slds-m-top_medium"
             style="display: block;">
         </lightning-button>
-        <lightning-button 
-            label="Batch Fibonacci" 
-            onclick={sendBatch} 
-            class="slds-m-top_medium"
-            style="display: block;"></lightning-button>
+        <template if:true={isBatchReady}>
+            <lightning-button 
+                label="Batch Fibonacci" 
+                onclick={sendBatch} 
+                class="slds-m-top_medium"
+                style="display: block;"></lightning-button>
+        </template>
     </lightning-card>
 </template>

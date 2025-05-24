@@ -14,6 +14,13 @@ export default class MultiFieldForm extends LightningElement {
         this.fields[index].value = event.target.value;
     }
 
+    get isBatchReady() {
+        return this.fields.filter(field => 
+            field.readOnly === true &&
+            field.hasParentId === true
+        ).length === 10;
+    }
+
     handleKeyDown(event) {
         if (event.key === 'Enter') {
             event.preventDefault();

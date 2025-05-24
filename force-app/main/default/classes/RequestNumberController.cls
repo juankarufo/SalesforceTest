@@ -19,6 +19,9 @@ public with sharing class RequestNumberController {
     }
 
     private static List<Integer> getNearestFibonacci(Integer value) {
+        if (value == null || value <= 0) {
+            return new List<Integer>{0, 1};
+        }
         Integer a = 0;
         Integer b = 1;
 
@@ -90,8 +93,8 @@ public with sharing class RequestNumberController {
                 record.RequestNumber__c,
                 record.value__c,
                 record.Hash__c,
-                fib[0], // fibonacciUnder
-                fib[1]  // fibonacciUpper
+                fib[0],
+                fib[1]
             ));
         }
 
