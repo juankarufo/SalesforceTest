@@ -1,5 +1,36 @@
 public with sharing class RequestNumberController {
 
+    public class FieldWrapper {
+        @AuraEnabled public Id id;
+        @AuraEnabled public String requestNumber;
+        @AuraEnabled public Decimal value;
+        @AuraEnabled public String hash;
+        @AuraEnabled public Integer fibonacciUpper;
+        @AuraEnabled public Integer fibonacciUnder;
+
+        public FieldWrapper(Id id, String req, Decimal val, String hash, Integer under, Integer upper) {
+            this.id = id;
+            this.requestNumber = req;
+            this.value = val;
+            this.hash = hash;
+            this.fibonacciUnder = under;
+            this.fibonacciUpper = upper;
+        }
+    }
+
+    private static List<Integer> getNearestFibonacci(Integer value) {
+        Integer a = 0;
+        Integer b = 1;
+
+        while (b < value) {
+            Integer next = a + b;
+            a = b;
+            b = next;
+        }
+
+        return new List<Integer>{a, b};
+    }
+
     @AuraEnabled
     public static List<Number__c> createRequestAndNumbers(List<Decimal> numbers) {
         
@@ -37,20 +68,34 @@ public with sharing class RequestNumberController {
     }
 
     @AuraEnabled
-    public static List<Number__c> logFieldsMapList(List<String> terms) {
+    public static List<FieldWrapper> logFieldsMapList(List<Id> terms) {
         if (terms == null || terms.isEmpty()) {
             throw new AuraHandledException('Input list "terms" is empty.');
         }
-        System.debug('***Recibo: ' + terms);
-        List<Number__c> result = [
+
+        List<Number__c> records = [
             SELECT Id, value__c, Hash__c, RequestNumber__c
             FROM Number__c
             WHERE Id in :terms
         ];
 
-        System.debug('***Cantidad de registros encontrados: ' + result.size());
+        List<FieldWrapper> results = new List<FieldWrapper>();
 
-        return result;
+        for (Number__c record : records) {
+            Integer value = (record.value__c != null) ? (Integer)record.value__c : 0;
+            List<Integer> fib = getNearestFibonacci(value);
+
+            results.add(new FieldWrapper(
+                record.Id,
+                record.RequestNumber__c,
+                record.value__c,
+                record.Hash__c,
+                fib[0], // fibonacciUnder
+                fib[1]  // fibonacciUpper
+            ));
+        }
+
+        return results;
     }
 }
 

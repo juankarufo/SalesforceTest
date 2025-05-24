@@ -73,14 +73,14 @@ export default class MultiFieldForm extends LightningElement {
                 this.fields.push({
                     id: i,
                     label: `Field ${i+1}`,
-                    value: results[i].value__c,
+                    value: results[i].value,
                     readOnly: true,
-                    hash:  results[i].Hash__c,
+                    hash:  results[i].hash,
                     hasParentId: true,
-                    parentId: results[i].RequestNumber__c,
+                    parentId: results[i].requestNumber,
                     hasFibonacci: true,
-                    fibonacciUpper: 0,
-                    fibonacciUnder: 0
+                    fibonacciUpper: results[i].fibonacciUpper,
+                    fibonacciUnder: results[i].fibonacciUnder
                 });
             }
             console.log('Salgo del for');
