@@ -70,15 +70,13 @@
             variant="brand" 
             label="handleMatrix" 
             onclick={handleMatrix} 
-            class="slds-m-top_medium"
-            style="display: block;">
+            class="slds-m-top_medium">
         </lightning-button>
         <template if:true={isBatchReady}>
             <lightning-button 
                 label="Batch Fibonacci" 
                 onclick={sendBatch} 
-                class="slds-m-top_medium"
-                style="display: block;"></lightning-button>
+                class="slds-m-top_medium"></lightning-button>
         </template>
     </lightning-card>
 </template>

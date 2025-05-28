@@ -1,5 +1,4 @@
 import { LightningElement } from 'lwc';
-import createRequestAndNumbers from '@salesforce/apex/RequestNumberController.createRequestAndNumbers';
 import logFieldsMapList from '@salesforce/apex/RequestNumberController.logFieldsMapList';
 import createRequestAndNumbersMatrix from '@salesforce/apex/RequestNumberController.createRequestAndNumbersMatrix';
 
@@ -49,28 +48,7 @@ export default class MultiFieldForm extends LightningElement {
 
             this.fields = [...this.fields];
         }
-    }
-
-    handleSubmit() {
-        const arraySent = this.fields
-                        .map(field => field.value)
-                        .filter(value => !isNaN(value));
-
-        createRequestAndNumbers({ numbers: arraySent })
-            .then(result => {
-                 for (let i = 0; i < result.length; i++) {
-                    this.fields[i].readOnly = true;
-                    this.fields[i].hasParentId = true;
-                    this.fields[i].value = result[i].value__c;
-                    this.fields[i].parentId = result[i].Id;
-                    this.fields[i].hash = result[i].Hash__c;
-                }
-                this.fields = [...this.fields];
-            })
-            .catch(error => {
-                console.error('Error:', error);
-            });
-    }
+    }s
 
     async handleMatrix() {
         try {
