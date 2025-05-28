@@ -1,5 +1,5 @@
 <template>
-    <lightning-card title="Test for Malyavi 2">
+    <lightning-card title="Test for Malyavi 3">
         <template for:each={fields} for:item="field" for:index="index">
             <div class="slds-grid slds-gutters slds-m-bottom_small" key={field.id}>
                 <template if:true={field.hasParentId}>
@@ -70,6 +70,13 @@
             variant="brand" 
             label="Submit" 
             onclick={handleSubmit} 
+            class="slds-m-top_medium"
+            style="display: block;">
+        </lightning-button>
+        <lightning-button 
+            variant="brand" 
+            label="handleMatrix" 
+            onclick={handleMatrix} 
             class="slds-m-top_medium"
             style="display: block;">
         </lightning-button>

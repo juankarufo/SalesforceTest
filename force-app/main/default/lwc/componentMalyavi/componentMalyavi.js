@@ -1,6 +1,7 @@
 import { LightningElement } from 'lwc';
 import createRequestAndNumbers from '@salesforce/apex/RequestNumberController.createRequestAndNumbers';
 import logFieldsMapList from '@salesforce/apex/RequestNumberController.logFieldsMapList';
+import createRequestAndNumbersMatrix from '@salesforce/apex/RequestNumberController.createRequestAndNumbersMatrix';
 
 export default class MultiFieldForm extends LightningElement {
     fields = [
@@ -63,6 +64,23 @@ export default class MultiFieldForm extends LightningElement {
             .catch(error => {
                 console.error('Error:', error);
             });
+    }
+
+    async handleMatrix() {
+        console.log('Sent pressed');
+        const arraySent = this.fields.map(field => ({
+                id: Number(field.id),
+                value: Number(field.value)
+            }));
+        console.log('Mapped:', arraySent);
+        try {
+            const result = await createRequestAndNumbersMatrix({ numbers: JSON.stringify(arraySent) });
+            //this.fields = [...result];
+            console.log('Resultado:', result);
+        } catch (error) {
+            console.error('Error al llamar createRequestAndNumbersMatrix:', error);
+            console.log('returned: ', result);
+        }
     }
 
     async sendBatch() {

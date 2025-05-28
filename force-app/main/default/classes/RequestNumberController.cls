@@ -1,5 +1,19 @@
 public with sharing class RequestNumberController {
 
+    public class FieldInputDTO {
+        @AuraEnabled public Integer id;
+        //@AuraEnabled public String label;
+        @AuraEnabled public Integer value;
+        //@AuraEnabled public Boolean readOnly;
+        //@AuraEnabled public Integer parentId; // null está bien para Integer
+        //@AuraEnabled public String hash;
+        //@AuraEnabled public Boolean hasParentId;
+        //@AuraEnabled public Boolean hasFibonacci;
+        //@AuraEnabled public Decimal fibonacciUpper;
+        //@AuraEnabled public Decimal fibonacciUnder;
+    }
+
+
     public class FieldWrapper {
         @AuraEnabled public Id id;
         @AuraEnabled public String requestNumber;
@@ -68,6 +82,27 @@ public with sharing class RequestNumberController {
 
         insert numbersToInsert;
         return numbersToInsert;
+    }
+
+    @AuraEnabled(cacheable=false)
+    public static List<FieldInputDTO> createRequestAndNumbersMatrix(String numbers) {
+        
+        System.debug('***Open function');
+        
+        List<FieldInputDTO> fields = (List<FieldInputDTO>) JSON.deserialize(numbers, List<FieldInputDTO>.class);
+        
+        if (fields == null || fields.isEmpty()) {
+            throw new AuraHandledException('***Input list "fields" is empty.');
+        }
+
+        System.debug('***MatrixReceived: ' + fields);
+        for (Integer i = 0; i < fields.size(); i++) {
+            System.debug('***Id: ' + fields[i].id);
+            System.debug('***Value: ' + fields[i].value);
+        }
+
+        System.debug('***No exception');
+        return fields;
     }
 
     @AuraEnabled
