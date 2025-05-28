@@ -74,8 +74,8 @@ export default class MultiFieldForm extends LightningElement {
             }));
         console.log('Mapped:', arraySent);
         try {
-            const result = await createRequestAndNumbersMatrix({ numbers: JSON.stringify(arraySent) });
-            //this.fields = [...result];
+            const result = await createRequestAndNumbersMatrix({ numbers: JSON.stringify(this.fields) });
+            this.fields = [...result];
             console.log('Resultado:', result);
         } catch (error) {
             console.error('Error al llamar createRequestAndNumbersMatrix:', error);

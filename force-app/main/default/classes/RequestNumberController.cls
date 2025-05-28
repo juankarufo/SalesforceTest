@@ -2,15 +2,15 @@ public with sharing class RequestNumberController {
 
     public class FieldInputDTO {
         @AuraEnabled public Integer id;
-        //@AuraEnabled public String label;
+        @AuraEnabled public String label;
         @AuraEnabled public Integer value;
-        //@AuraEnabled public Boolean readOnly;
-        //@AuraEnabled public Integer parentId; // null está bien para Integer
-        //@AuraEnabled public String hash;
-        //@AuraEnabled public Boolean hasParentId;
-        //@AuraEnabled public Boolean hasFibonacci;
-        //@AuraEnabled public Decimal fibonacciUpper;
-        //@AuraEnabled public Decimal fibonacciUnder;
+        @AuraEnabled public Boolean readOnly;
+        @AuraEnabled public Integer parentId; // null está bien para Integer
+        @AuraEnabled public String hash;
+        @AuraEnabled public Boolean hasParentId;
+        @AuraEnabled public Boolean hasFibonacci;
+        @AuraEnabled public Decimal fibonacciUpper;
+        @AuraEnabled public Decimal fibonacciUnder;
     }
 
 
@@ -99,6 +99,7 @@ public with sharing class RequestNumberController {
         for (Integer i = 0; i < fields.size(); i++) {
             System.debug('***Id: ' + fields[i].id);
             System.debug('***Value: ' + fields[i].value);
+            fields[i].value = fields[i].value + 1;
         }
 
         System.debug('***No exception');
