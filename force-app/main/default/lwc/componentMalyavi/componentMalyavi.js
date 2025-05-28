@@ -89,7 +89,7 @@ export default class MultiFieldForm extends LightningElement {
 
     async sendBatch() {
         const arraySent = this.fields
-                    .map(field => field.parentId);
+                    .map(field => field.recordId);
 
         console.log('Contenido de mapById:', arraySent);
         try {
@@ -106,7 +106,7 @@ export default class MultiFieldForm extends LightningElement {
                     readOnly: true,
                     hash:  results[i].hash,
                     hasParentId: true,
-                    parentId: results[i].requestNumber,
+                    recordId: results[i].id,
                     hasFibonacci: true,
                     fibonacciUpper: results[i].fibonacciUpper,
                     fibonacciUnder: results[i].fibonacciUnder
