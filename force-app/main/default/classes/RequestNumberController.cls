@@ -99,7 +99,6 @@ public with sharing class RequestNumberController {
         if (fields == null || fields.isEmpty()) {
             throw new AuraHandledException('***Input list "fields" is empty.');
         }
-        System.debug('***MatrixReceived: ' + fields);
 
         List<FieldInputDTO> withRecordId = new List<FieldInputDTO>();
         for (FieldInputDTO item : fields) {
@@ -140,8 +139,6 @@ public with sharing class RequestNumberController {
                 num.Value__c = fields[i].value;
                 num.Hash__c = hashString;
                 num.RequestNumber__c = listRecordId;
-                System.debug('***listRecordId: ' + listRecordId);
-                System.debug('***BeforeInsert Number__c: ' + num);
                 insert num;
 
                 fields[i].hash = hashString;

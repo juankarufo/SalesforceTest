@@ -58,7 +58,6 @@ export default class MultiFieldForm extends LightningElement {
 
         createRequestAndNumbers({ numbers: arraySent })
             .then(result => {
-                console.log('RequestNumber__c created list');
                  for (let i = 0; i < result.length; i++) {
                     this.fields[i].readOnly = true;
                     this.fields[i].hasParentId = true;
@@ -67,7 +66,6 @@ export default class MultiFieldForm extends LightningElement {
                     this.fields[i].hash = result[i].Hash__c;
                 }
                 this.fields = [...this.fields];
-                console.log('All Ok');
             })
             .catch(error => {
                 console.error('Error:', error);
@@ -75,15 +73,11 @@ export default class MultiFieldForm extends LightningElement {
     }
 
     async handleMatrix() {
-        console.log('Sent pressed: ', JSON.stringify(this.fields));
-
         try {
             const result = await createRequestAndNumbersMatrix({ numbers: JSON.stringify(this.fields) });
             this.fields = [...result];
-            console.log('Resultado:', result);
         } catch (error) {
             console.error('Error al llamar createRequestAndNumbersMatrix:', error);
-            console.log('returned: ', result);
         }
     }
 
@@ -91,12 +85,9 @@ export default class MultiFieldForm extends LightningElement {
         const arraySent = this.fields
                     .map(field => field.recordId);
 
-        console.log('Contenido de mapById:', arraySent);
         try {
             var results = await logFieldsMapList({ terms: arraySent });
             this.fields.length = 0;
-            
-            console.log('mE Lllegan valores:', results.length);
 
             for (let i = 0; i < results.length; i++) {
                 this.fields.push({
@@ -112,7 +103,6 @@ export default class MultiFieldForm extends LightningElement {
                     fibonacciUnder: results[i].fibonacciUnder
                 });
             }
-            console.log('Salgo del for');
             this.fields = [...this.fields];
         }
         catch (error) {
