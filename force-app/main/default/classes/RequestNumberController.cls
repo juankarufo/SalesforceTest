@@ -5,7 +5,8 @@ public with sharing class RequestNumberController {
         @AuraEnabled public String label;
         @AuraEnabled public Integer value;
         @AuraEnabled public Boolean readOnly;
-        @AuraEnabled public Integer parentId; // null está bien para Integer
+        @AuraEnabled public String parentId;
+        @AuraEnabled public String recordId;
         @AuraEnabled public String hash;
         @AuraEnabled public Boolean hasParentId;
         @AuraEnabled public Boolean hasFibonacci;
@@ -87,22 +88,72 @@ public with sharing class RequestNumberController {
     @AuraEnabled(cacheable=false)
     public static List<FieldInputDTO> createRequestAndNumbersMatrix(String numbers) {
         
-        System.debug('***Open function');
-        
-        List<FieldInputDTO> fields = (List<FieldInputDTO>) JSON.deserialize(numbers, List<FieldInputDTO>.class);
+        List<FieldInputDTO> fields;
+
+        try {
+            fields = (List<FieldInputDTO>) JSON.deserialize(numbers, List<FieldInputDTO>.class);
+        } catch (Exception e) {
+            throw new AuraHandledException('***Invalid JSON input: ' + e.getMessage());
+        }
         
         if (fields == null || fields.isEmpty()) {
             throw new AuraHandledException('***Input list "fields" is empty.');
         }
-
         System.debug('***MatrixReceived: ' + fields);
-        for (Integer i = 0; i < fields.size(); i++) {
-            System.debug('***Id: ' + fields[i].id);
-            System.debug('***Value: ' + fields[i].value);
-            fields[i].value = fields[i].value + 1;
+
+        List<FieldInputDTO> withRecordId = new List<FieldInputDTO>();
+        for (FieldInputDTO item : fields) {
+            if (item.parentId != null && item.hasParentId != null  && item.hasParentId) {
+                withRecordId.add(item);
+            }
+        }
+        
+        Id listRecordId;
+        if (withRecordId.isEmpty()) {
+            RequestNumber__c request = new RequestNumber__c();
+            insert request;
+            listRecordId = request.Id;
+        } else if (withRecordId[0].recordId != null) {
+            listRecordId = Id.valueOf(withRecordId[0].parentId);
+        } else {
+            throw new AuraHandledException('The recordId in withRecordId[0] is null.');
         }
 
-        System.debug('***No exception');
+        if (String.isBlank(listRecordId)) {
+            throw new AuraHandledException('listRecordId is empty.');
+        }
+
+        String valueString;
+        Blob input;
+        Blob hash;
+        String hashString;
+
+        for (Integer i = 0; i < fields.size(); i++) {
+            if( fields[i].hasParentId != null && !fields[i].hasParentId && fields[i].readOnly)
+            {
+                valueString = String.valueOf(fields[i].value);
+                input = Blob.valueOf(valueString);
+                hash = Crypto.generateDigest('SHA-1', input);
+                hashString = EncodingUtil.convertToHex(hash);
+    
+                Number__c num = new Number__c();
+                num.Value__c = fields[i].value;
+                num.Hash__c = hashString;
+                num.RequestNumber__c = listRecordId;
+                System.debug('***listRecordId: ' + listRecordId);
+                System.debug('***BeforeInsert Number__c: ' + num);
+                insert num;
+
+                fields[i].hash = hashString;
+                fields[i].hasParentId = true;
+                fields[i].parentId = listRecordId;
+                fields[i].recordId = num.Id;
+                fields[i].readOnly = true;
+            }
+        }
+
+        
+
         return fields;
     }
 

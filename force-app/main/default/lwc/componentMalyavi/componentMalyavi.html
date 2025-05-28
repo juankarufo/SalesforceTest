@@ -7,7 +7,7 @@
                         <lightning-input
                             label='recordId'
                             type="text"
-                            value={field.parentId}
+                            value={field.recordId}
                             data-index={index}
                             disabled>
                         </lightning-input>
@@ -66,13 +66,6 @@
                 </template>
             </div>
         </template>
-        <lightning-button 
-            variant="brand" 
-            label="Submit" 
-            onclick={handleSubmit} 
-            class="slds-m-top_medium"
-            style="display: block;">
-        </lightning-button>
         <lightning-button 
             variant="brand" 
             label="handleMatrix" 

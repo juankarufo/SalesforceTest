@@ -5,7 +5,7 @@ import createRequestAndNumbersMatrix from '@salesforce/apex/RequestNumberControl
 
 export default class MultiFieldForm extends LightningElement {
     fields = [
-        { id: 1, label: 'Field 1', value: 0, readOnly: false ,parentId: null, hash: null, hasParentId: false
+        { id: 1, label: 'Field 1', value: 0, readOnly: false ,parentId: null, recordId: null, hash: null, hasParentId: false
             , hasFibonacci: false, fibonacciUpper: 0, fibonacciUnder: 0
         }
     ];
@@ -35,7 +35,15 @@ export default class MultiFieldForm extends LightningElement {
                     id: nextId,
                     label: `Field ${nextId}`,
                     value: 0,
-                    readOnly: false
+                    readOnly: false,
+
+                    parentId:null,
+                    recordId:null,
+                    hash:null,
+                    hasParentId:false,
+                    hasFibonacci:false,
+                    fibonacciUpper:0,
+                    fibonacciUnder:0
                 });
             }
 
@@ -67,12 +75,8 @@ export default class MultiFieldForm extends LightningElement {
     }
 
     async handleMatrix() {
-        console.log('Sent pressed');
-        const arraySent = this.fields.map(field => ({
-                id: Number(field.id),
-                value: Number(field.value)
-            }));
-        console.log('Mapped:', arraySent);
+        console.log('Sent pressed: ', JSON.stringify(this.fields));
+
         try {
             const result = await createRequestAndNumbersMatrix({ numbers: JSON.stringify(this.fields) });
             this.fields = [...result];
