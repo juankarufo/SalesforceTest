@@ -1,8 +1,12 @@
-import { LightningElement } from 'lwc';
+import { LightningElement,api } from 'lwc';
 import logFieldsMapList from '@salesforce/apex/RequestNumberController.logFieldsMapList';
 import createRequestAndNumbersMatrix from '@salesforce/apex/RequestNumberController.createRequestAndNumbersMatrix';
 
 export default class MultiFieldForm extends LightningElement {
+    @api message;          // Para el property "message"
+    @api isShowPhoto;      // Para el property "isShowPhoto"
+    @api idleModeMins;     // Para el property "idleModeMins"
+
     fields = [
         { id: 1, label: 'Field 1', value: 0, readOnly: false ,parentId: null, recordId: null, hash: null, hasParentId: false
             , hasFibonacci: false, fibonacciUpper: 0, fibonacciUnder: 0

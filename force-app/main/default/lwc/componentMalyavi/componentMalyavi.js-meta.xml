@@ -8,4 +8,11 @@
         <target>lightning__AppPage</target>
         <target>lightning__HomePage</target>
     </targets>
+    <targetConfigs> 
+        <targetConfig targets="lightning__AppPage, lightning__RecordPage, lightning__HomePage">
+            <property name="message" type="String" label="Mensaje personalizado" default="¡Hola desde App Builder!" />
+            <property label="Show Photo" name="isShowPhoto" type="Boolean" default="true"/>
+            <property label="Idle Mode" name="idleModeMins" type="String" datasource="3 minutes,5 minutes,15minutes" default="3 minutes"/>
+        </targetConfig>
+    </targetConfigs>
 </LightningComponentBundle>
