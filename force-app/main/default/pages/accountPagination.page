@@ -1,0 +1,13 @@
+<apex:page controller="AccountPaginationController">
+    <apex:form>
+        <apex:pageBlock title="Cuentas paginadas">
+            <apex:pageBlockTable value="{!accounts}" var="acc">
+                <apex:column value="{!acc.Name}" />
+                <apex:column value="{!acc.Industry}" />
+            </apex:pageBlockTable>
+
+            <apex:commandButton action="{!previous}" value="Anterior" rendered="{!hasPrevious}" />
+            <apex:commandButton action="{!next}" value="Siguiente" rendered="{!hasNext}" />
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>
