@@ -1,0 +1,15 @@
+<apex:page controller="AccountListController">
+    <apex:pageBlock title="Lista de Cuentas">
+        <apex:pageBlockTable value="{!accounts}" var="acc">
+            <apex:column headerValue="Nombre">
+                {!acc.Name}
+            </apex:column>
+            <apex:column headerValue="Teléfono">
+                {!acc.Phone}
+            </apex:column>
+            <apex:column headerValue="Industria">
+                {!acc.Industry}
+            </apex:column>
+        </apex:pageBlockTable>
+    </apex:pageBlock>
+</apex:page>
