@@ -1,0 +1,9 @@
+<apex:page standardController="Account" lightningStylesheets="true">
+ 
+    <apex:sectionHeader title="Visualforce Test Account Quick View" subtitle="Mola!" />
+    
+    <apex:detail relatedList="true"/>
+    <apex:detail relatedList="true" subject="{!account.id}"/>
+
+
+</apex:page>
