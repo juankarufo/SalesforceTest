@@ -1,0 +1,14 @@
+<apex:page standardController="Opportunity" recordSetVar="opportunities">
+  <apex:form>
+    <apex:pageBlock title="Lista de Oportunidades">
+      <apex:pageBlockTable value="{!opportunities}" var="opp">
+        <apex:column value="{!opp.Name}"/>
+        <apex:column value="{!opp.StageName}"/>
+        <apex:column value="{!opp.Amount}"/>
+      </apex:pageBlockTable>
+
+      <apex:commandButton action="{!previous}" value="Anterior" rendered="{!hasPrevious}"/>
+      <apex:commandButton action="{!next}" value="Siguiente" rendered="{!hasNext}"/>
+    </apex:pageBlock>
+  </apex:form>
+</apex:page>
