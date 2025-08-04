@@ -1,0 +1,23 @@
+<apex:page standardController="Account">
+    <apex:pageBlock title="Contactos de la Cuenta apex:pageBlockTable">
+        <apex:pageBlockTable value="{!account.Contacts}" var="c">
+            <apex:column value="{!c.FirstName}" />
+            <apex:column value="{!c.LastName}" />
+            <apex:column value="{!c.Email}" />
+            <apex:column value="{!c.Phone}" />
+        </apex:pageBlockTable>
+    </apex:pageBlock>
+
+
+    
+    <apex:pageBlock title="Contactos de la Cuenta apex:repeat">
+        <apex:repeat value="{!account.Contacts}" var="c">
+            <apex:outputPanel style="margin-bottom: 10px; display: block; border-bottom: 1px solid #ccc; padding-bottom: 5px;">
+                <strong>Nombre:</strong> {!c.FirstName} {!c.LastName}<br/>
+                <strong>Email:</strong> {!c.Email}<br/>
+                <strong>Teléfono:</strong> {!c.Phone}<br/>
+            </apex:outputPanel>
+        </apex:repeat>
+    </apex:pageBlock>
+
+</apex:page>
